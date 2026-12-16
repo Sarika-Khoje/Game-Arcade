@@ -1,0 +1,325 @@
+:root {
+  color-scheme: dark;
+  --ink: #edf7ff;
+  --cyan: #32e6ff;
+  --pink: #ff3da6;
+  --panel: #101827;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: Impact, "Arial Black", sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(50, 230, 255, 0.12), transparent 26rem),
+    radial-gradient(circle at 85% 80%, rgba(255, 61, 166, 0.1), transparent 24rem),
+    #080d16;
+}
+
+.game-shell {
+  width: min(92vw, 680px);
+  padding: 24px 0;
+}
+
+.game-menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.game-tab {
+  min-height: 42px;
+  color: #8291a5;
+  border: 1px solid #27384d;
+  background: #101827;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+
+.game-tab.active {
+  color: #061019;
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 18px rgba(50, 230, 255, 0.18);
+}
+
+.game-view {
+  display: none;
+}
+
+.game-view.active {
+  display: block;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--cyan);
+  font: 700 11px/1.2 "Courier New", monospace;
+  letter-spacing: 0.22em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 7vw, 44px);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  text-shadow: 3px 3px 0 rgba(50, 230, 255, 0.16);
+}
+
+.scores {
+  display: flex;
+  gap: 8px;
+}
+
+.scores div {
+  min-width: 82px;
+  padding: 8px 10px;
+  border: 1px solid #27384d;
+  background: rgba(16, 24, 39, 0.88);
+  text-align: right;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.scores span {
+  display: block;
+  color: #8291a5;
+  font: 700 9px/1 "Courier New", monospace;
+  letter-spacing: 0.16em;
+}
+
+.scores strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--cyan);
+  font: 700 20px/1 "Courier New", monospace;
+}
+
+.board-wrap {
+  position: relative;
+  border: 1px solid #2b4057;
+  background: var(--panel);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: rgba(5, 9, 16, 0.62);
+  backdrop-filter: blur(3px);
+  transition: opacity 150ms ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay p {
+  margin: 0 0 6px;
+  color: var(--cyan);
+  font: 700 12px/1 "Courier New", monospace;
+  letter-spacing: 0.24em;
+}
+
+.overlay h2 {
+  margin: 0 0 20px;
+  font-size: clamp(34px, 9vw, 62px);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+button {
+  border: 0;
+  color: #061019;
+  background: var(--cyan);
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  cursor: pointer;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.overlay button {
+  padding: 14px 22px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  color: #7f8da0;
+  font: 700 11px/1 "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.controls button {
+  padding: 9px 14px;
+  color: var(--ink);
+  border: 1px solid #33465d;
+  background: transparent;
+}
+
+.mobile-controls {
+  display: none;
+  grid-template-columns: repeat(3, 58px);
+  grid-template-rows: repeat(2, 58px);
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.mobile-controls button {
+  background: #17243a;
+  color: var(--cyan);
+  font-size: 19px;
+  border: 1px solid #2d4661;
+}
+
+.mobile-controls button:first-child {
+  grid-column: 2;
+}
+
+.mobile-controls button:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.mobile-controls button:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.mobile-controls button:nth-child(4) {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.ttt-wrap,
+.memory-wrap {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 10%;
+}
+
+.ttt-board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ttt-cell {
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  border: 1px solid #344960;
+  background: #151f31;
+  font: 900 clamp(52px, 15vw, 110px)/1 "Courier New", monospace;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.ttt-cell.o {
+  color: var(--pink);
+}
+
+.ttt-cell.win {
+  background: rgba(50, 230, 255, 0.18);
+  border-color: var(--cyan);
+  box-shadow: inset 0 0 24px rgba(50, 230, 255, 0.12);
+}
+
+.memory-board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.memory-card {
+  position: relative;
+  padding: 0;
+  color: transparent;
+  border: 1px solid #344960;
+  background: #1a2940;
+  font: 900 clamp(24px, 8vw, 56px)/1 "Courier New", monospace;
+  transform-style: preserve-3d;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.memory-card.flipped,
+.memory-card.matched {
+  color: var(--ink);
+  background: #263d55;
+  transform: rotateY(180deg);
+  text-shadow: 0 0 12px rgba(50, 230, 255, 0.7);
+}
+
+.memory-card.matched {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(50, 230, 255, 0.12);
+}
+
+@media (max-width: 600px), (pointer: coarse) {
+  body {
+    align-items: start;
+  }
+
+  .game-shell {
+    padding: 10px 0;
+  }
+
+  .topbar {
+    align-items: center;
+  }
+
+  .scores div {
+    min-width: 64px;
+  }
+
+  .controls {
+    display: none;
+  }
+
+  .mobile-controls {
+    display: grid;
+  }
+}
