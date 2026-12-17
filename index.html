@@ -11,7 +11,7 @@
       <nav class="game-menu" aria-label="Choose a game">
         <button class="game-tab active" data-game="snake" type="button">NEON SNAKE</button>
         <button class="game-tab" data-game="tictactoe" type="button">TIC TAC TOE</button>
-        <button class="game-tab" data-game="memory" type="button">MEMORY</button>
+        <button class="game-tab" data-game="runner" type="button">JUNGLE RUN</button>
       </nav>
 
       <section id="snake-game" class="game-view active">
@@ -68,29 +68,40 @@
         </footer>
       </section>
 
-      <section id="memory-game" class="game-view">
+      <section id="runner-game" class="game-view">
         <header class="topbar">
           <div>
             <p class="eyebrow">ARCADE 03</p>
-            <h1>MEMORY</h1>
+            <h1>JUNGLE RUN</h1>
           </div>
           <div class="scores">
-            <div><span>MOVES</span><strong id="memoryMoves">00</strong></div>
-            <div><span>BEST</span><strong id="memoryBest">--</strong></div>
+            <div><span>DISTANCE</span><strong id="runnerDistance">000</strong></div>
+            <div><span>BEST</span><strong id="runnerBest">000</strong></div>
           </div>
         </header>
-        <div class="board-wrap memory-wrap">
-          <div id="memoryBoard" class="memory-board" aria-label="Memory card board"></div>
+        <div class="board-wrap runner-wrap">
+          <canvas id="runnerCanvas" width="600" height="600" aria-label="Endless runner game"></canvas>
+          <div id="runnerOverlay" class="overlay">
+            <p id="runnerOverlayLabel">DODGE, JUMP, SLIDE</p>
+            <h2 id="runnerOverlayTitle">READY TO RUN?</h2>
+            <button id="runnerStart" type="button">START RUN</button>
+          </div>
         </div>
-        <footer class="controls">
-          <p id="memoryStatus">MATCH ALL SYMBOLS</p>
-          <button id="memoryReset" type="button">SHUFFLE</button>
+        <footer class="controls runner-controls">
+          <p id="runnerStatus">← → CHANGE LANES · ↑ JUMP · ↓ SLIDE</p>
+          <span id="runnerCoins">◆ 0</span>
         </footer>
+        <div class="mobile-controls runner-mobile-controls" aria-label="Runner controls">
+          <button data-runner-action="jump" aria-label="Jump">▲</button>
+          <button data-runner-action="left" aria-label="Move left">◀</button>
+          <button data-runner-action="slide" aria-label="Slide">▼</button>
+          <button data-runner-action="right" aria-label="Move right">▶</button>
+        </div>
       </section>
     </main>
     <script src="game.js"></script>
     <script src="tictactoe.js"></script>
-    <script src="memory.js"></script>
+    <script src="runner.js"></script>
     <script src="launcher.js"></script>
   </body>
 </html>
