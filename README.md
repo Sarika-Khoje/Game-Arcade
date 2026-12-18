@@ -52,6 +52,3 @@ Then visit [http://localhost:8000](http://localhost:8000).
 - `runner.js` — Jungle Run.
 - `launcher.js` — switching between games.
 
-## Deploy with GitHub Pages
-
-In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. GitHub Pages will provide the published URL once deployment finishes.
